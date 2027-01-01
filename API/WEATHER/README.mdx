@@ -1,1 +1,160 @@
-WEATHER API FOR YOU
+
+# 🌦️ DEOS Weather API
+
+A real weather REST API built for developers.
+
+Use it in:
+
+- Android applications
+- iOS applications
+- Websites
+- Windows applications
+- Linux applications
+- Desktop software
+- Backend services
+- Games and dashboards
+
+Powered by [Open-Meteo](https://open-meteo.com/).
+
+## Features
+
+- Real weather data
+- Current conditions
+- Hourly forecasts
+- Daily forecasts
+- Location search
+- Coordinate support
+- Celsius and Fahrenheit
+- Wind and precipitation information
+- JSON responses
+- CORS support
+- Cloudflare Workers deployment
+- OpenAPI specification
+
+## API Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/v1/health` | Health check |
+| GET | `/v1/geocode?q=Bursa` | Location search |
+| GET | `/v1/weather?city=Bursa` | Current weather |
+| GET | `/v1/forecast?city=Bursa` | Weather forecast |
+
+## Query Parameters
+
+| Parameter | Description |
+|---|---|
+| `city` | City or location name |
+| `lat` | Latitude |
+| `lon` | Longitude |
+| `units` | metric or imperial |
+| `days` | Forecast days, 1–16 |
+
+## Examples
+
+### Current weather
+
+```http
+GET /v1/weather?city=Bursa
+```
+
+### Forecast
+
+```http
+GET /v1/forecast?city=Istanbul&days=7
+```
+
+### Coordinates
+
+```http
+GET /v1/weather?lat=40.19&lon=29.06
+```
+
+### Fahrenheit
+
+```http
+GET /v1/weather?city=London&units=imperial
+```
+
+## JavaScript
+
+```js
+const BASE_URL = "https://YOUR-WORKER.workers.dev";
+
+const response = await fetch(
+  `${BASE_URL}/v1/weather?city=Bursa`
+);
+
+const data = await response.json();
+
+console.log(data.current.temperature_2m);
+console.log(data.current.condition);
+```
+
+## Android Kotlin
+
+```kotlin
+val url =
+    "https://YOUR-WORKER.workers.dev/v1/weather?city=Bursa"
+
+val request = okhttp3.Request.Builder()
+    .url(url)
+    .build()
+
+val response = okhttp3.OkHttpClient()
+    .newCall(request)
+    .execute()
+
+val result = response.body?.string()
+```
+
+## Windows / C#
+
+```csharp
+using System.Net.Http;
+using System.Text.Json;
+
+using var client = new HttpClient();
+
+var json = await client.GetStringAsync(
+    "https://YOUR-WORKER.workers.dev/v1/weather?city=Bursa"
+);
+
+using var document = JsonDocument.Parse(json);
+
+var temperature = document.RootElement
+    .GetProperty("current")
+    .GetProperty("temperature_2m")
+    .GetDouble();
+
+Console.WriteLine(temperature);
+```
+
+## Deployment
+
+This project uses Cloudflare Workers.
+
+1. Create a Cloudflare account.
+2. Create a Workers API token.
+3. Add `CLOUDFLARE_API_TOKEN` to GitHub Actions secrets.
+4. Run the deployment workflow.
+
+## Local development
+
+```bash
+npm install
+npm run typecheck
+npm run dev
+```
+
+## Data Source
+
+Weather information is provided by Open-Meteo.
+
+https://open-meteo.com/
+
+Please respect the provider's usage terms, attribution requirements and rate limits.
+
+## License
+
+MIT
