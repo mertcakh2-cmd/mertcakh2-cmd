@@ -1,0 +1,890 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080303">
+<meta name="description" content="DEOS — Independent creator exploring software, interfaces and creative technology.">
+<title>DEOS — Digital Creator</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+ --bg:#080303;
+ --red:#ed202d;
+ --text:#f5eeee;
+ --muted:#9b8989;
+ --line:#ffffff15;
+ --font:"Space Grotesk",sans-serif;
+ --mono:"DM Mono",monospace;
+}
+
+* {
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
+}
+
+html {scroll-behavior:smooth}
+
+body {
+ background:var(--bg);
+ color:var(--text);
+ font-family:var(--font);
+ overflow-x:hidden;
+}
+
+#liquid {
+ position:fixed;
+ inset:0;
+ width:100%;
+ height:100%;
+ z-index:-2;
+ pointer-events:none;
+}
+
+.overlay {
+ position:fixed;
+ inset:0;
+ pointer-events:none;
+ z-index:-1;
+ background:
+ radial-gradient(ellipse at 50% 30%,transparent 10%,#080303aa 100%),
+ linear-gradient(180deg,#08030322,#08030399);
+}
+
+.noise {
+ position:fixed;
+ inset:0;
+ pointer-events:none;
+ z-index:5;
+ opacity:.035;
+ background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.container {
+ width:min(1100px,90%);
+ margin:auto;
+}
+
+a {color:inherit;text-decoration:none}
+
+/* NAV */
+
+nav {
+ height:85px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ border-bottom:1px solid var(--line);
+}
+
+.logo {
+ font-size:26px;
+ font-weight:700;
+ letter-spacing:-2px;
+}
+
+.logo span {color:var(--red)}
+
+.nav-links {
+ display:flex;
+ align-items:center;
+ gap:30px;
+}
+
+.nav-links a {
+ color:#aaa;
+ font:11px var(--mono);
+ transition:.3s;
+}
+
+.nav-links a:hover {color:var(--red)}
+
+/* HERO */
+
+.hero {
+ min-height:750px;
+ display:grid;
+ grid-template-columns:1.2fr .8fr;
+ align-items:center;
+ gap:50px;
+}
+
+.eyebrow {
+ font:11px var(--mono);
+ letter-spacing:3px;
+ color:var(--red);
+}
+
+.hero h1 {
+ font-size:clamp(85px,13vw,155px);
+ line-height:.85;
+ letter-spacing:-12px;
+ margin:35px 0;
+}
+
+.hero h1 span {
+ color:transparent;
+ -webkit-text-stroke:1px white;
+}
+
+.hero h1 i {
+ color:var(--red);
+ font-style:normal;
+}
+
+.description {
+ max-width:520px;
+ font-size:19px;
+ line-height:1.8;
+ color:#bbaaaa;
+}
+
+.description strong {color:white}
+
+.actions {
+ display:flex;
+ align-items:center;
+ gap:25px;
+ margin-top:35px;
+}
+
+.button {
+ padding:15px 22px;
+ background:var(--red);
+ color:white;
+ font:11px var(--mono);
+ transition:.3s;
+}
+
+.button:hover {
+ background:#ff404b;
+ transform:translateY(-4px);
+ box-shadow:0 10px 40px #ed202d55;
+}
+
+.secondary {
+ font:11px var(--mono);
+ color:#aaa;
+ border-bottom:1px solid #555;
+ padding-bottom:8px;
+}
+
+/* PROFILE */
+
+.profile {
+ display:flex;
+ justify-content:center;
+}
+
+.profile-frame {
+ width:310px;
+ aspect-ratio:1;
+ padding:10px;
+ background:#130a0a;
+ border:1px solid #ffffff30;
+ transform:rotate(3deg);
+ position:relative;
+ box-shadow:0 30px 100px #000;
+}
+
+.profile-frame:before {
+ content:"";
+ position:absolute;
+ inset:-12px 12px 12px -12px;
+ border:1px solid #ed202d88;
+ z-index:-1;
+}
+
+.profile-frame img {
+ width:100%;
+ height:100%;
+ object-fit:cover;
+}
+
+.profile-tag {
+ position:absolute;
+ bottom:25px;
+ left:-25px;
+ padding:11px 15px;
+ background:var(--red);
+ color:white;
+ font:10px var(--mono);
+ transform:rotate(-5deg);
+}
+
+/* SECTIONS */
+
+section:not(.hero) {
+ padding:110px 0;
+ border-top:1px solid var(--line);
+}
+
+.section-label {
+ font:11px var(--mono);
+ letter-spacing:2px;
+ color:var(--red);
+}
+
+.section-title {
+ font-size:clamp(40px,6vw,65px);
+ letter-spacing:-4px;
+ margin:15px 0 55px;
+}
+
+.about-grid {
+ display:grid;
+ grid-template-columns:.7fr 1.3fr;
+ gap:70px;
+}
+
+.about-aside {
+ font:12px/2 var(--mono);
+ color:#817070;
+}
+
+.about-content {
+ font-size:21px;
+ line-height:1.85;
+ color:#bbaaaa;
+}
+
+.about-content p {margin-bottom:22px}
+.about-content strong {color:white}
+
+/* CREATIVE FOCUS */
+
+.focus-grid {
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ border-top:1px solid var(--line);
+ border-left:1px solid var(--line);
+}
+
+.focus-card {
+ padding:35px;
+ min-height:190px;
+ border-right:1px solid var(--line);
+ border-bottom:1px solid var(--line);
+ background:#10070755;
+ backdrop-filter:blur(5px);
+ transition:.35s;
+}
+
+.focus-card:hover {
+ background:#35090b88;
+ transform:translateY(-3px);
+}
+
+.focus-number {
+ color:var(--red);
+ font:11px var(--mono);
+}
+
+.focus-card h3 {
+ margin:25px 0 12px;
+ font-size:23px;
+ letter-spacing:-1px;
+}
+
+.focus-card p {
+ color:#9c8888;
+ line-height:1.8;
+ font-size:14px;
+}
+
+/* STATEMENT */
+
+.statement {
+ text-align:center;
+}
+
+.statement h2 {
+ max-width:850px;
+ margin:35px auto;
+ font-size:clamp(35px,6vw,65px);
+ letter-spacing:-4px;
+ line-height:1.2;
+}
+
+.statement h2 span {color:var(--red)}
+
+/* FOOTER */
+
+footer {
+ border-top:1px solid var(--line);
+ padding:35px 0;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ color:#817070;
+ font:11px var(--mono);
+}
+
+footer a {color:white}
+footer a:hover {color:var(--red)}
+
+/* REVEAL */
+
+.reveal {
+ opacity:0;
+ transform:translateY(35px);
+ transition:opacity .8s ease,transform .8s ease;
+}
+
+.reveal.show {
+ opacity:1;
+ transform:translateY(0);
+}
+
+@media(max-width:750px) {
+ .hero {
+  grid-template-columns:1fr;
+  padding:85px 0;
+  gap:70px;
+  min-height:auto;
+ }
+
+ .profile {
+  justify-content:flex-start;
+  padding-left:25px;
+  order:-1;
+ }
+
+ .profile-frame {width:230px}
+
+ .hero h1 {
+  font-size:100px;
+  letter-spacing:-9px;
+ }
+
+ .about-grid {
+  grid-template-columns:1fr;
+  gap:25px;
+ }
+
+ .nav-links {gap:13px}
+ .nav-links a {font-size:9px}
+
+ .focus-grid {grid-template-columns:1fr}
+
+ section:not(.hero) {padding:75px 0}
+
+ footer {flex-wrap:wrap;gap:20px}
+}
+
+@media(prefers-reduced-motion:reduce) {
+ *,*::before,*::after {
+  scroll-behavior:auto!important;
+  animation:none!important;
+  transition:none!important;
+ }
+
+ .reveal {opacity:1;transform:none}
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="liquid"></canvas>
+<div class="overlay"></div>
+<div class="noise"></div>
+
+<div class="container">
+
+<nav>
+ <a href="#" class="logo">DEOS<span>.</span></a>
+
+ <div class="nav-links">
+  <a href="#about">ABOUT</a>
+  <a href="#focus">WHAT I MAKE</a>
+  <a href="https://github.com/mertcakh2-cmd" target="_blank">GITHUB ↗</a>
+ </div>
+</nav>
+
+<main>
+
+<header class="hero">
+
+ <div class="reveal">
+
+  <div class="eyebrow">
+   INDEPENDENT CREATOR / DEVELOPER
+  </div>
+
+  <h1>DE<span>OS</span><i>.</i></h1>
+
+  <p class="description">
+   Exploring technology, creating software,
+   designing interfaces and turning
+   <strong>ideas into reality.</strong>
+  </p>
+
+  <div class="actions">
+   <a class="button"
+      href="https://github.com/mertcakh2-cmd"
+      target="_blank">
+    EXPLORE GITHUB ↗
+   </a>
+
+   <a class="secondary" href="#about">
+    DISCOVER MORE ↓
+   </a>
+  </div>
+
+ </div>
+
+ <div class="profile reveal">
+  <div class="profile-frame">
+   <img src="pfp.jpg" alt="DEOS profile picture">
+   <div class="profile-tag">IT'S DEOS.</div>
+  </div>
+ </div>
+
+</header>
+
+<section id="about" class="reveal">
+
+ <div class="section-label">01 / ABOUT ME</div>
+
+ <h2 class="section-title">Curious by default.</h2>
+
+ <div class="about-grid">
+
+  <aside class="about-aside">
+   IDEAS → EXPERIMENTS<br>
+   EXPERIMENTS → CREATION<br><br>
+   ALWAYS LEARNING.<br>
+   ALWAYS BUILDING.
+  </aside>
+
+  <div class="about-content">
+
+   <p>
+    I'm <strong>DEOS</strong>, an independent creator
+    interested in technology, software development
+    and digital creativity.
+   </p>
+
+   <p>
+    I enjoy building <strong>developer tools,
+    applications, terminal experiences,
+    interfaces and interactive experiments.</strong>
+   </p>
+
+   <p>
+    I explore different technologies, experiment
+    with new ideas and focus on transforming
+    concepts into practical and polished creations.
+   </p>
+
+   <p>
+    Development isn't just about writing code.
+    It's about understanding how things work
+    and finding new ways to make them better.
+   </p>
+
+  </div>
+ </div>
+
+</section>
+
+<section id="focus" class="reveal">
+
+ <div class="section-label">02 / CREATIVE DIRECTION</div>
+
+ <h2 class="section-title">What I create.</h2>
+
+ <div class="focus-grid">
+
+  <article class="focus-card">
+   <span class="focus-number">01 — SOFTWARE</span>
+   <h3>Applications & Tools</h3>
+   <p>
+    Useful applications, utilities and software
+    designed to solve problems and improve
+    digital workflows.
+   </p>
+  </article>
+
+  <article class="focus-card">
+   <span class="focus-number">02 — DESIGN</span>
+   <h3>Interfaces & UI</h3>
+   <p>
+    Custom interfaces with modern layouts,
+    animations, visual details and
+    interactive experiences.
+   </p>
+  </article>
+
+  <article class="focus-card">
+   <span class="focus-number">03 — DEVELOPMENT</span>
+   <h3>Developer Experiences</h3>
+   <p>
+    Terminal environments, development
+    workflows, automation and programming
+    technologies.
+   </p>
+  </article>
+
+  <article class="focus-card">
+   <span class="focus-number">04 — EXPERIMENTS</span>
+   <h3>Creative Technology</h3>
+   <p>
+    Web technologies, graphics, game development
+    and unconventional digital ideas.
+   </p>
+  </article>
+
+ </div>
+
+</section>
+
+<section class="statement reveal">
+
+ <div class="section-label">03 / MY MINDSET</div>
+
+ <h2>
+  Don't just use technology.
+  <span>Understand it. Shape it. Create with it.</span>
+ </h2>
+
+ <p style="font:11px var(--mono);color:#917979">
+  STAY CURIOUS. KEEP BUILDING.
+ </p>
+
+</section>
+
+</main>
+
+<footer>
+ <span style="font-size:20px;font-weight:700;color:white">
+  DEOS<span style="color:var(--red)">.</span>
+ </span>
+
+ <span>© 2027 · BUILT WITH CURIOSITY</span>
+
+ <a href="https://github.com/mertcakh2-cmd" target="_blank">
+  GITHUB ↗
+ </a>
+</footer>
+
+</div>
+
+<script>
+/* ======================================
+   DEOS CUSTOM WEBGL2 LIQUID BACKGROUND
+====================================== */
+
+(() => {
+
+ const canvas = document.getElementById("liquid");
+
+ const gl = canvas.getContext("webgl2", {
+  alpha:false,
+  antialias:false,
+  powerPreference:"high-performance"
+ });
+
+ if (!gl) {
+  document.body.style.background =
+   "radial-gradient(ellipse at center,#45070d,#080303)";
+  return;
+ }
+
+ const vertex = `#version 300 es
+
+ in vec2 position;
+
+ void main() {
+  gl_Position = vec4(position,0.,1.);
+ }
+ `;
+
+ const fragment = `#version 300 es
+
+ precision highp float;
+
+ uniform vec2 resolution;
+ uniform vec2 mouse;
+ uniform float time;
+
+ out vec4 fragColor;
+
+ float hash(vec2 p) {
+  return fract(sin(dot(p,vec2(127.1,311.7)))
+   *43758.5453);
+ }
+
+ float noise(vec2 p) {
+  vec2 i=floor(p);
+  vec2 f=fract(p);
+  f=f*f*(3.-2.*f);
+
+  return mix(
+   mix(hash(i),hash(i+vec2(1.,0.)),f.x),
+   mix(hash(i+vec2(0.,1.)),hash(i+vec2(1.)),f.x),
+   f.y
+  );
+ }
+
+ float fbm(vec2 p) {
+  float v=0.;
+  float a=.5;
+
+  for(int i=0;i<6;i++) {
+   v+=noise(p)*a;
+   p=p*2.03+vec2(2.1,1.7);
+   a*=.5;
+  }
+
+  return v;
+ }
+
+ void main() {
+
+  vec2 uv=gl_FragCoord.xy/resolution;
+  vec2 aspect=vec2(resolution.x/resolution.y,1.);
+
+  vec2 p=(uv-.5)*aspect;
+  float t=time*.15;
+
+  // Interactive cursor displacement
+
+  vec2 m=(mouse-.5)*aspect;
+  vec2 delta=p-m;
+  float d=length(delta);
+
+  float interaction=exp(-d*4.);
+
+  p+=normalize(delta+vec2(.0001))*
+     interaction*.13*sin(time*2.);
+
+  // Layered fluid movement
+
+  vec2 q=p*2.4;
+
+  float n1=fbm(q+vec2(t,-t*.7));
+  float n2=fbm(q*1.5+vec2(-t*.8,t*.5));
+  float n3=fbm(q*3.1+vec2(t*.3,t*.9));
+
+  float waves=sin(p.x*5.+n1*8.+t*2.)
+             *cos(p.y*4.+n2*7.);
+
+  float field=n1*.55+n2*.35+n3*.1+waves*.09;
+
+  // Organic liquid masks
+
+  float organic=smoothstep(.43,.78,field);
+  float organic2=smoothstep(.48,.85,n2);
+
+  float veins=abs(sin(
+   p.x*9.+p.y*6.+n3*12.+t*1.5
+  ));
+
+  float detail=pow(veins,9.);
+
+  // Blood-red color palette
+
+  vec3 black=vec3(.008,.002,.004);
+  vec3 dark=vec3(.065,.003,.009);
+  vec3 red=vec3(.32,.006,.019);
+  vec3 crimson=vec3(.65,.012,.034);
+  vec3 shine=vec3(1.,.13,.16);
+
+  vec3 color=mix(black,dark,n1*.8);
+  color=mix(color,red,organic*.75);
+  color=mix(color,crimson,organic*organic2*.65);
+
+  // Vein highlights
+
+  color+=detail*organic*.2*shine;
+
+  // Glossy liquid edges
+
+  float edge=pow(
+   max(0.,1.-abs(field-.66)),10.
+  );
+
+  color+=edge*organic*.35*shine;
+
+  // Cursor illumination
+
+  color+=vec3(.35,.005,.02)*
+         interaction*.4;
+
+  // Atmospheric glow
+
+  float glow=exp(-length(p)*2.2);
+
+  color+=vec3(.12,.002,.012)*glow;
+
+  // Vignette
+
+  float vignette=1.-smoothstep(.25,1.1,length(p));
+  color*=.35+.65*vignette;
+
+  fragColor=vec4(color,1.);
+ }
+ `;
+
+ function createShader(type,source) {
+
+  const s=gl.createShader(type);
+
+  gl.shaderSource(s,source);
+  gl.compileShader(s);
+
+  if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)) {
+   console.error(gl.getShaderInfoLog(s));
+   return null;
+  }
+
+  return s;
+ }
+
+ const vs=createShader(gl.VERTEX_SHADER,vertex);
+ const fs=createShader(gl.FRAGMENT_SHADER,fragment);
+
+ if(!vs||!fs) return;
+
+ const program=gl.createProgram();
+
+ gl.attachShader(program,vs);
+ gl.attachShader(program,fs);
+ gl.linkProgram(program);
+
+ if(!gl.getProgramParameter(program,gl.LINK_STATUS)) {
+  console.error(gl.getProgramInfoLog(program));
+  return;
+ }
+
+ gl.useProgram(program);
+
+ // Fullscreen quad
+
+ const buffer=gl.createBuffer();
+
+ gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
+
+ gl.bufferData(
+  gl.ARRAY_BUFFER,
+  new Float32Array([
+   -1,-1,
+    1,-1,
+   -1, 1,
+    1, 1
+  ]),
+  gl.STATIC_DRAW
+ );
+
+ const position=gl.getAttribLocation(program,"position");
+
+ gl.enableVertexAttribArray(position);
+
+ gl.vertexAttribPointer(
+  position,2,gl.FLOAT,false,0,0
+ );
+
+ const resolution=gl.getUniformLocation(program,"resolution");
+ const mouseUniform=gl.getUniformLocation(program,"mouse");
+ const timeUniform=gl.getUniformLocation(program,"time");
+
+ let pointer={x:.5,y:.5};
+ let target={x:.5,y:.5};
+
+ let start=performance.now();
+ let frame=0;
+
+ function resize() {
+
+  const scale=Math.min(window.devicePixelRatio||1,1.5);
+
+  canvas.width=Math.floor(innerWidth*scale);
+  canvas.height=Math.floor(innerHeight*scale);
+
+  gl.viewport(0,0,canvas.width,canvas.height);
+ }
+
+ function updatePointer(e) {
+
+  target.x=e.clientX/innerWidth;
+  target.y=1-e.clientY/innerHeight;
+ }
+
+ window.addEventListener("pointermove",updatePointer,{
+  passive:true
+ });
+
+ window.addEventListener("touchmove",e=>{
+  if(e.touches.length) {
+   const touch=e.touches[0];
+   target.x=touch.clientX/innerWidth;
+   target.y=1-touch.clientY/innerHeight;
+  }
+ },{passive:true});
+
+ window.addEventListener("resize",resize);
+
+ document.addEventListener("visibilitychange",()=>{
+  if(!document.hidden) start=performance.now()-frame*16;
+ });
+
+ resize();
+
+ function render(now) {
+
+  if(document.hidden) {
+   requestAnimationFrame(render);
+   return;
+  }
+
+  pointer.x+=(target.x-pointer.x)*.055;
+  pointer.y+=(target.y-pointer.y)*.055;
+
+  const t=(now-start)*.001;
+
+  gl.uniform2f(resolution,canvas.width,canvas.height);
+  gl.uniform2f(mouseUniform,pointer.x,pointer.y);
+  gl.uniform1f(timeUniform,t);
+
+  gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+
+  frame++;
+  requestAnimationFrame(render);
+ }
+
+ requestAnimationFrame(render);
+
+})();
+
+/* SCROLL ANIMATIONS */
+
+const observer=new IntersectionObserver(entries=>{
+
+ entries.forEach(entry=>{
+
+  if(entry.isIntersecting) {
+
+   entry.target.classList.add("show");
+   observer.unobserve(entry.target);
+
+  }
+
+ });
+
+},{threshold:.12});
+
+document.querySelectorAll(".reveal").forEach(el=>{
+ observer.observe(el);
+});
+
+</script>
+
+</body>
+</html>
